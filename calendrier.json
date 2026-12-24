@@ -77,16 +77,16 @@
     },
     {
       "id": "post-transfert",
-      "jour": 3,
-      "heure": "18:30",
+      "jour": 1,
+      "heure": "17:10",
       "type": "image",
       "images": ["post-transfert.jpg"],
       "legende": "Nouveau téléphone, et l'ancien garde tout en otage ?\n\nPhotos, contacts, applis, conversations : je transfère tout chez toi. Et on ne vide l'ancien qu'une fois que tu as tout vérifié.\n\n#depannageinformatique #nouveautelephone #maisonsalfort #creteil #paris12"
     },
     {
       "id": "story-transfert",
-      "jour": 4,
-      "heure": "12:30",
+      "jour": 1,
+      "heure": "17:11",
       "type": "story",
       "images": ["story-transfert.jpg"]
     },
