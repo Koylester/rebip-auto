@@ -11,27 +11,191 @@
       "legende": "Ton PC fait un bruit d'avion ? Ton Wi-Fi coupe dès que tu lances une série ?\n\nEnvoie-moi une photo ou deux mots en DM : je te donne un prix, et je passe chez toi le soir ou le week-end.\n\nMaisons-Alfort, Créteil, Paris 12e et autour.\n\nTu connais quelqu'un qui galère avec son ordi ? Envoie-lui ce post.\n\n#depannageinformatique #maisonsalfort #creteil #paris12 #reparationpc"
     },
     {
-      "id": "story-placard",
-      "jour": 1,
-      "heure": "12:30",
-      "type": "story",
-      "images": ["story.jpg"]
-    },
-    {
       "id": "99-pourcent",
-      "jour": 3,
-      "heure": "18:30",
+      "jour": 1,
+      "heure": "05:50",
       "type": "image",
       "images": ["bonus-99-pourcent.jpg"],
       "legende": "99 %. Depuis deux heures. On connaît tous.\n\nSi c'est une mise à jour, ne coupe pas tout de suite : écris-moi, je te dis quoi faire.\n\n#depannageinformatique #windows #maisonsalfort #paris12"
     },
     {
+      "id": "story-placard",
+      "jour": 1,
+      "heure": "05:51",
+      "type": "story",
+      "images": ["story.jpg"]
+    },
+    {
       "id": "eteint-rallume",
-      "jour": 5,
-      "heure": "18:30",
+      "jour": 1,
+      "heure": "05:52",
       "type": "image",
       "images": ["bonus-eteint-rallume.jpg"],
       "legende": "Oui, on te pose la question à chaque fois. Et oui, ça marche plus souvent que tu crois.\n\nSi ça n'a rien changé, écris-moi.\n\n#depannageinformatique #wifi #creteil #paris12"
+    },
+    {
+      "id": "story-rallume",
+      "jour": 1,
+      "heure": "05:53",
+      "type": "story",
+      "images": ["story-rallume.jpg"]
+    },
+    {
+      "id": "story-99",
+      "jour": 1,
+      "heure": "05:54",
+      "type": "story",
+      "images": ["story-99.jpg"]
+    },
+    {
+      "id": "post-transfert",
+      "jour": 3,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["post-transfert.jpg"],
+      "legende": "Nouveau téléphone, et l'ancien garde tout en otage ?\n\nPhotos, contacts, applis, conversations : je transfère tout chez toi. Et on ne vide l'ancien qu'une fois que tu as tout vérifié.\n\n#depannageinformatique #nouveautelephone #maisonsalfort #creteil #paris12"
+    },
+    {
+      "id": "story-transfert",
+      "jour": 4,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story-transfert.jpg"]
+    },
+    {
+      "id": "post-wifi",
+      "jour": 5,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["post-wifi.jpg"],
+      "legende": "Du Wi-Fi partout, sauf là où tu en as besoin. Un classique.\n\nSouvent, ça vient de l'emplacement de la box : sors-la du placard, pose-la en hauteur et loin du micro-ondes.\n\nToujours rien ? Écris-moi.\n\n#depannageinformatique #wifi #maisonsalfort #creteil #paris12"
+    },
+    {
+      "id": "story-wifi",
+      "jour": 6,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story-wifi.jpg"]
+    },
+    {
+      "id": "post-imprimante",
+      "jour": 7,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["post-imprimante.jpg"],
+      "legende": "Hier, elle marchait. Aujourd'hui, non. Personne ne sait pourquoi.\n\nAvant de la passer par la fenêtre : éteins-la, redémarre ta box, puis rallume-la.\n\nElle boude encore ? Écris-moi.\n\n#depannageinformatique #imprimante #maisonsalfort #paris12"
+    },
+    {
+      "id": "story-imprimante",
+      "jour": 8,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story-imprimante.jpg"]
+    },
+    {
+      "id": "post-onglets",
+      "jour": 10,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["post-onglets.jpg"],
+      "legende": "D'accord, les onglets, ça joue.\n\nMais si ton PC rame même avec un seul, il y a autre chose : trop de programmes au démarrage, un disque fatigué, de la poussière.\n\nDis-moi ce qu'il fait, je te dis ce que j'en pense.\n\n#depannageinformatique #pclent #creteil #paris12"
+    },
+    {
+      "id": "story-onglets",
+      "jour": 11,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story-onglets.jpg"]
+    },
+    {
+      "id": "post-stockage",
+      "jour": 12,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["post-stockage.jpg"],
+      "legende": "« Stockage presque plein », pour la douzième fois cette semaine.\n\nCommence par les vidéos, c'est ce qui prend le plus de place. Puis vide la corbeille de ton appli photos, sinon rien ne se libère.\n\nTu veux qu'on fasse le tri à deux ? Écris-moi.\n\n#depannageinformatique #stockage #maisonsalfort #paris12"
+    },
+    {
+      "id": "story-stockage",
+      "jour": 13,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story-stockage.jpg"]
+    },
+    {
+      "id": "post-demain",
+      "jour": 14,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["post-demain.jpg"],
+      "legende": "On a tous cliqué sur « Me le rappeler demain ». Plusieurs fois. Par jour.\n\nLance-la un soir, PC branché sur secteur, et va te coucher. Si elle plante ou tourne en boucle, écris-moi.\n\n#depannageinformatique #windows #maisonsalfort #paris12"
+    },
+    {
+      "id": "story-demain",
+      "jour": 15,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story-demain.jpg"]
+    },
+    {
+      "id": "post-rientouche",
+      "jour": 17,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["post-rientouche.jpg"],
+      "legende": "Personne n'a jamais rien touché. Ça arrive toujours tout seul.\n\nEnvoie-moi une photo de l'écran et raconte-moi. Promis, je juge pas.\n\n#depannageinformatique #maisonsalfort #creteil #paris12"
+    },
+    {
+      "id": "story-rientouche",
+      "jour": 18,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story-rientouche.jpg"]
+    },
+    {
+      "id": "post-photos",
+      "jour": 19,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["post-photos.jpg"],
+      "legende": "Un téléphone, ça tombe, ça se perd, ça prend l'eau. Et tes photos partent avec.\n\nUne copie sur un disque ou dans le cloud, et tu es tranquille. Tu ne sais pas par où commencer ? On le fait ensemble.\n\n#depannageinformatique #sauvegarde #creteil #paris12"
+    },
+    {
+      "id": "story-photos",
+      "jour": 20,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story-photos.jpg"]
+    },
+    {
+      "id": "post-console",
+      "jour": 21,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["post-console.jpg"],
+      "legende": "Ta console souffle plus fort que le jeu ? Elle a sûrement trop chaud, et c'est souvent la poussière.\n\nEn attendant, sors-la du meuble fermé et laisse-lui de l'air. Pour le nettoyage, écris-moi.\n\n#depannageinformatique #console #gaming #maisonsalfort #paris12"
+    },
+    {
+      "id": "story-console",
+      "jour": 22,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story-console.jpg"]
+    },
+    {
+      "id": "post-tele",
+      "jour": 24,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["post-tele.jpg"],
+      "legende": "Elle a le Wi-Fi, les applis et une télécommande à 60 boutons. Et elle n'affiche rien.\n\nBox, applis, réglages : je passe, je branche, et je t'explique juste ce qui te sert.\n\n#depannageinformatique #tv #maisonsalfort #creteil #paris12"
+    },
+    {
+      "id": "story-tele",
+      "jour": 25,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story-tele.jpg"]
     }
   ]
 }
