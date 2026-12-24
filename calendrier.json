@@ -1,0 +1,36 @@
+{
+  "date_debut": null,
+  "publications": [
+    {
+      "id": "carrousel-lancement",
+      "jour": 1,
+      "heure": "18:30",
+      "type": "carrousel",
+      "images": ["01-post-conversation.jpg", "02-post-appareils.jpg", "03-post-logiciels.jpg", "04-post-prix.jpg", "05-post-contact.jpg"],
+      "legende": "Ton PC fait un bruit d'avion ? Ton Wi-Fi coupe dès que tu lances une série ?\n\nEnvoie-moi une photo ou deux mots en DM : je te donne un prix, et je passe chez toi le soir ou le week-end.\n\nMaisons-Alfort, Créteil, Paris 12e et autour.\n\nTu connais quelqu'un qui galère avec son ordi ? Envoie-lui ce post.\n\n#depannageinformatique #maisonsalfort #creteil #paris12 #reparationpc"
+    },
+    {
+      "id": "story-placard",
+      "jour": 2,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story.jpg"]
+    },
+    {
+      "id": "99-pourcent",
+      "jour": 5,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["bonus-99-pourcent.jpg"],
+      "legende": "99 %. Depuis deux heures. On connaît tous.\n\nSi c'est une mise à jour, ne coupe pas tout de suite : écris-moi, je te dis quoi faire.\n\n#depannageinformatique #windows #maisonsalfort #paris12"
+    },
+    {
+      "id": "eteint-rallume",
+      "jour": 9,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["bonus-eteint-rallume.jpg"],
+      "legende": "Oui, on te pose la question à chaque fois. Et oui, ça marche plus souvent que tu crois.\n\nSi ça n'a rien changé, écris-moi.\n\n#depannageinformatique #wifi #creteil #paris12"
+    }
+  ]
+}
