@@ -7,7 +7,7 @@ on:
       mode:
         description: "Que faire ?"
         type: choice
-        options: [verifier, publier]
+        options: [verifier, essai, publier]
         default: verifier
 permissions:
   contents: write
@@ -27,13 +27,18 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: python3 publier.py --verifier
+      - name: Essai des reels, sans publier
+        if: inputs.mode == 'essai'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 publier.py --essai
       - name: Publier
-        if: inputs.mode != 'verifier'
+        if: inputs.mode != 'verifier' && inputs.mode != 'essai'
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: python3 publier.py
       - name: Noter ce qui est publié
-        if: always() && inputs.mode != 'verifier'
+        if: always() && inputs.mode != 'verifier' && inputs.mode != 'essai'
         run: |
           if ! git diff --quiet publie.json; then
             git config user.name "rebip-bot"

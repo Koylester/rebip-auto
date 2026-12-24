@@ -91,6 +91,15 @@
       "images": ["story-transfert.jpg"]
     },
     {
+      "id": "reel-avion",
+      "jour": 2,
+      "heure": "18:30",
+      "type": "reel",
+      "video": "reel-avion.mp4",
+      "couverture": "reel-avion.jpg",
+      "legende": "« Il a décollé ? » « Presque. »\n\nUn PC qui souffle fort, c'est souvent de la poussière ou un ventilateur fatigué. Ça se nettoie, et ça se répare.\n\nEt le tien, il fait quel bruit ?\n\n#depannageinformatique #pcgamer #maisonsalfort #creteil #paris12"
+    },
+    {
       "id": "post-wifi",
       "jour": 5,
       "heure": "18:30",

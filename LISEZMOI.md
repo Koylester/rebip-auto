@@ -51,7 +51,7 @@ Mets l'image dans `images/`, en JPEG (1080 x 1350, ou 1080 x 1920 pour une story
       "legende": "Mon texte"
     }
 
-`type` : `image`, `carrousel` (2 à 10 images) ou `story` (sans légende). `jour` se compte depuis `date_debut`.
+`type` : `image`, `carrousel` (2 à 10 images) ou `story` (sans légende). Pour un `reel`, mets la vidéo dans `videos/` et écris `"video": "ma-video.mp4", "couverture": "mon-image.jpg"` à la place de `images`. Le mode **essai** l'envoie à Instagram sans la publier. `jour` se compte depuis `date_debut`.
 
 ## Bon à savoir
 

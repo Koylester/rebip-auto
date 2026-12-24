@@ -1,6 +1,7 @@
 """Publie automatiquement sur Instagram ce qui est prévu dans calendrier.json.
 
   python publier.py --verifier   contrôle tout, ne publie rien
+  python publier.py --essai      envoie les prochains reels à Instagram sans les publier
   python publier.py              publie la prochaine publication arrivée à l'heure
 
 Interface officielle de Meta. Deux sortes de jeton marchent, le script reconnaît la bonne :
@@ -25,7 +26,7 @@ VERSION = "v26.0"
 PARIS = ZoneInfo("Europe/Paris")
 RETARD_MAX = timedelta(hours=36)  # au-delà, on ne publie plus : évite une rafale de vieux posts
 PAUSE = float(os.environ.get("IG_PAUSE", "20"))
-TYPES = {"image", "carrousel", "story"}
+TYPES = {"image", "carrousel", "story", "reel"}
 
 
 class Erreur(Exception):
@@ -88,8 +89,15 @@ def lire():
         vus.add(n)
         if p.get("type") not in TYPES:
             raise Erreur(f"{n} : type inconnu, choisis parmi {', '.join(sorted(TYPES))}")
+        if p["type"] == "reel":
+            v = ICI / "videos" / p.get("video", "")
+            if not v.is_file() or v.suffix != ".mp4":
+                raise Erreur(f"{n} : vidéo introuvable, videos/{p.get('video')}")
+            if v.stat().st_size > 90_000_000:
+                raise Erreur(f"{n} : la vidéo dépasse 90 Mo, la limite de GitHub est à 100")
+            p.setdefault("images", [p["couverture"]] if p.get("couverture") else [])
         nb = len(p.get("images", []))
-        if (p["type"] == "carrousel") != (nb > 1) or nb > 10 or nb == 0:
+        if (p["type"] == "carrousel") != (nb > 1) or nb > 10 or (nb == 0 and p["type"] != "reel"):
             raise Erreur(f"{n} : un carrousel a 2 à 10 images, les autres une seule")
         for i in p["images"]:
             f = ICI / "images" / i
@@ -113,18 +121,59 @@ def quand(cal, p):
     return datetime(d.year, d.month, d.day, h, m, tzinfo=PARIS)
 
 
-def attendre(conteneur):
-    for _ in range(15):
+def attendre(conteneur, essais=15):
+    for _ in range(essais):
         etat = appel("GET", conteneur, fields="status_code").get("status_code")
         if etat == "FINISHED":
             return
         if etat in ("ERROR", "EXPIRED"):
-            raise Erreur(f"Instagram n'a pas pu préparer l'image (état {etat})")
+            raise Erreur(f"Instagram n'a pas pu préparer le fichier (état {etat})")
         time.sleep(PAUSE)
-    raise Erreur("Instagram met trop de temps à préparer l'image, nouvel essai à la prochaine heure")
+    raise Erreur("Instagram met trop de temps à préparer le fichier, nouvel essai à la prochaine heure")
+
+
+def envoyer_video(conteneur, fichier):
+    """Envoie la vidéo directement à Meta, sans passer par une adresse publique."""
+    hote = os.environ.get("IG_ENVOI", "https://rupload.facebook.com")
+    corps = fichier.read_bytes()
+    req = urllib.request.Request(f"{hote}/ig-api-upload/{VERSION}/{conteneur}", data=corps, method="POST")
+    for nom, val in (("Authorization", f"OAuth {os.environ['IG_TOKEN']}"), ("offset", "0"), ("file_size", str(len(corps))), ("Content-Type", "application/octet-stream")):
+        req.add_header(nom, val)
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            if not json.load(r).get("success"):
+                raise Erreur("Meta n'a pas confirmé la réception de la vidéo")
+    except urllib.error.HTTPError as e:
+        raise Erreur(f"Meta a refusé la vidéo (HTTP {e.code}) : {e.read()[:300].decode(errors='replace')}") from None
+    except urllib.error.URLError as e:
+        raise Erreur(f"Envoi de la vidéo impossible : {e.reason}") from None
+
+
+def preparer_reel(p, ig):
+    options = {"media_type": "REELS", "upload_type": "resumable", "caption": p.get("legende", ""), "share_to_feed": "true"}
+    if p.get("couverture"):
+        options["cover_url"] = f"{base_images()}/{urllib.parse.quote(p['couverture'])}"
+    c = appel("POST", f"{ig}/media", **options)["id"]
+    envoyer_video(c, ICI / "videos" / p["video"])
+    attendre(c, 30)
+    return c
+
+
+def essai(cal):
+    """Va jusqu'au bout de la préparation chez Instagram, mais ne publie rien."""
+    fait = json.loads((ICI / "publie.json").read_text(encoding="utf-8"))
+    ig = mon_compte(cal)
+    reels = [p for p in cal["publications"] if p["type"] == "reel" and p["id"] not in fait]
+    for p in reels:
+        preparer_reel(p, ig)
+        print(f"Essai réussi, rien n'a été publié : {p['id']}, prévu le {quand(cal, p):%d/%m/%Y à %H:%M}")
+    if not reels:
+        print("Aucun reel à essayer")
 
 
 def publier(p, ig):
+    if p["type"] == "reel":
+        return appel("POST", f"{ig}/media_publish", creation_id=preparer_reel(p, ig))["id"]
     base = base_images()
     urls = [f"{base}/{urllib.parse.quote(i)}" for i in p["images"]]
     leg = p.get("legende", "")
@@ -196,6 +245,9 @@ def main():
     cal = lire()
     if "--verifier" in sys.argv:
         verifier(cal)
+        return 0
+    if "--essai" in sys.argv:
+        essai(cal)
         return 0
     if not cal["date_debut"]:
         print("date_debut est vide : rien à publier")
