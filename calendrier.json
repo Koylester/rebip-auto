@@ -48,6 +48,34 @@
       "images": ["story-99.jpg"]
     },
     {
+      "id": "story-prix",
+      "jour": 1,
+      "heure": "06:10",
+      "type": "story",
+      "images": ["story-prix.jpg"]
+    },
+    {
+      "id": "story-appareils",
+      "jour": 1,
+      "heure": "06:11",
+      "type": "story",
+      "images": ["story-appareils.jpg"]
+    },
+    {
+      "id": "story-logiciels",
+      "jour": 1,
+      "heure": "06:12",
+      "type": "story",
+      "images": ["story-logiciels.jpg"]
+    },
+    {
+      "id": "story-contact",
+      "jour": 1,
+      "heure": "06:13",
+      "type": "story",
+      "images": ["story-contact.jpg"]
+    },
+    {
       "id": "post-transfert",
       "jour": 3,
       "heure": "18:30",
