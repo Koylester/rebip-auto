@@ -1,25 +1,25 @@
 {
   "compte": "re.bip",
-  "date_debut": null,
+  "date_debut": "2026-12-24",
   "publications": [
     {
       "id": "carrousel-lancement",
       "jour": 1,
-      "heure": "18:30",
+      "heure": "05:45",
       "type": "carrousel",
       "images": ["01-post-conversation.jpg", "02-post-appareils.jpg", "03-post-logiciels.jpg", "04-post-prix.jpg", "05-post-contact.jpg"],
       "legende": "Ton PC fait un bruit d'avion ? Ton Wi-Fi coupe dès que tu lances une série ?\n\nEnvoie-moi une photo ou deux mots en DM : je te donne un prix, et je passe chez toi le soir ou le week-end.\n\nMaisons-Alfort, Créteil, Paris 12e et autour.\n\nTu connais quelqu'un qui galère avec son ordi ? Envoie-lui ce post.\n\n#depannageinformatique #maisonsalfort #creteil #paris12 #reparationpc"
     },
     {
       "id": "story-placard",
-      "jour": 2,
+      "jour": 1,
       "heure": "12:30",
       "type": "story",
       "images": ["story.jpg"]
     },
     {
       "id": "99-pourcent",
-      "jour": 5,
+      "jour": 3,
       "heure": "18:30",
       "type": "image",
       "images": ["bonus-99-pourcent.jpg"],
@@ -27,7 +27,7 @@
     },
     {
       "id": "eteint-rallume",
-      "jour": 9,
+      "jour": 5,
       "heure": "18:30",
       "type": "image",
       "images": ["bonus-eteint-rallume.jpg"],
