@@ -115,38 +115,8 @@
       "images": ["story-wifi.jpg"]
     },
     {
-      "id": "post-imprimante",
-      "jour": 7,
-      "heure": "18:30",
-      "type": "image",
-      "images": ["post-imprimante.jpg"],
-      "legende": "Hier, elle marchait. Aujourd'hui, non. Personne ne sait pourquoi.\n\nAvant de la passer par la fenêtre : éteins-la, redémarre ta box, puis rallume-la.\n\nElle boude encore ? Écris-moi.\n\n#depannageinformatique #imprimante #maisonsalfort #paris12"
-    },
-    {
-      "id": "story-imprimante",
-      "jour": 8,
-      "heure": "12:30",
-      "type": "story",
-      "images": ["story-imprimante.jpg"]
-    },
-    {
-      "id": "post-onglets",
-      "jour": 10,
-      "heure": "18:30",
-      "type": "image",
-      "images": ["post-onglets.jpg"],
-      "legende": "D'accord, les onglets, ça joue.\n\nMais si ton PC rame même avec un seul, il y a autre chose : trop de programmes au démarrage, un disque fatigué, de la poussière.\n\nDis-moi ce qu'il fait, je te dis ce que j'en pense.\n\n#depannageinformatique #pclent #creteil #paris12"
-    },
-    {
-      "id": "story-onglets",
-      "jour": 11,
-      "heure": "12:30",
-      "type": "story",
-      "images": ["story-onglets.jpg"]
-    },
-    {
       "id": "post-stockage",
-      "jour": 12,
+      "jour": 7,
       "heure": "18:30",
       "type": "image",
       "images": ["post-stockage.jpg"],
@@ -154,29 +124,23 @@
     },
     {
       "id": "story-stockage",
-      "jour": 13,
+      "jour": 8,
       "heure": "12:30",
       "type": "story",
       "images": ["story-stockage.jpg"]
     },
     {
-      "id": "post-demain",
-      "jour": 14,
+      "id": "reel-99",
+      "jour": 9,
       "heure": "18:30",
-      "type": "image",
-      "images": ["post-demain.jpg"],
-      "legende": "On a tous cliqué sur « Me le rappeler demain ». Plusieurs fois. Par jour.\n\nLance-la un soir, PC branché sur secteur, et va te coucher. Si elle plante ou tourne en boucle, écris-moi.\n\n#depannageinformatique #windows #maisonsalfort #paris12"
-    },
-    {
-      "id": "story-demain",
-      "jour": 15,
-      "heure": "12:30",
-      "type": "story",
-      "images": ["story-demain.jpg"]
+      "type": "reel",
+      "video": "reel-99.mp4",
+      "couverture": "reel-99.jpg",
+      "legende": "Bonne année à toutes les barres de chargement encore bloquées à 99 %.\n\nSi ça ne bouge plus depuis des heures, n'éteins pas au hasard : écris-moi, on regarde ensemble.\n\n#depannageinformatique #bonneannee #maisonsalfort #creteil #paris12"
     },
     {
       "id": "post-rientouche",
-      "jour": 17,
+      "jour": 10,
       "heure": "18:30",
       "type": "image",
       "images": ["post-rientouche.jpg"],
@@ -184,10 +148,64 @@
     },
     {
       "id": "story-rientouche",
-      "jour": 18,
+      "jour": 11,
       "heure": "12:30",
       "type": "story",
       "images": ["story-rientouche.jpg"]
+    },
+    {
+      "id": "post-imprimante",
+      "jour": 12,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["post-imprimante.jpg"],
+      "legende": "Hier, elle marchait. Aujourd'hui, non. Personne ne sait pourquoi.\n\nAvant de la passer par la fenêtre : éteins-la, redémarre ta box, puis rallume-la.\n\nElle boude encore ? Écris-moi.\n\n#depannageinformatique #imprimante #maisonsalfort #paris12"
+    },
+    {
+      "id": "story-imprimante",
+      "jour": 13,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story-imprimante.jpg"]
+    },
+    {
+      "id": "post-onglets",
+      "jour": 14,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["post-onglets.jpg"],
+      "legende": "D'accord, les onglets, ça joue.\n\nMais si ton PC rame même avec un seul, il y a autre chose : trop de programmes au démarrage, un disque fatigué, de la poussière.\n\nDis-moi ce qu'il fait, je te dis ce que j'en pense.\n\n#depannageinformatique #pclent #creteil #paris12"
+    },
+    {
+      "id": "story-onglets",
+      "jour": 15,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story-onglets.jpg"]
+    },
+    {
+      "id": "reel-cafe",
+      "jour": 16,
+      "heure": "18:30",
+      "type": "reel",
+      "video": "reel-cafe.mp4",
+      "couverture": "reel-cafe.jpg",
+      "legende": "« J'ai rien touché. »\n\nSi tu renverses quelque chose sur ton PC : éteins-le tout de suite, débranche-le, retourne-le. Et surtout, ne le rallume pas « juste pour voir ». Puis écris-moi.\n\nPromis, je juge pas.\n\n#depannageinformatique #cafe #maisonsalfort #creteil #paris12"
+    },
+    {
+      "id": "post-demain",
+      "jour": 17,
+      "heure": "18:30",
+      "type": "image",
+      "images": ["post-demain.jpg"],
+      "legende": "On a tous cliqué sur « Me le rappeler demain ». Plusieurs fois. Par jour.\n\nLance-la un soir, PC branché sur secteur, et va te coucher. Si elle plante ou tourne en boucle, écris-moi.\n\n#depannageinformatique #windows #maisonsalfort #paris12"
+    },
+    {
+      "id": "story-demain",
+      "jour": 18,
+      "heure": "12:30",
+      "type": "story",
+      "images": ["story-demain.jpg"]
     },
     {
       "id": "post-photos",
@@ -218,6 +236,15 @@
       "heure": "12:30",
       "type": "story",
       "images": ["story-console.jpg"]
+    },
+    {
+      "id": "reel-imprimante",
+      "jour": 23,
+      "heure": "18:30",
+      "type": "reel",
+      "video": "reel-imprimante.mp4",
+      "couverture": "reel-imprimante.jpg",
+      "legende": "Elle sent la peur.\n\nBourrage, Wi-Fi perdu, « hors ligne » alors qu'elle est juste là : on s'en occupe chez toi.\n\nEt la tienne, c'est quoi son excuse ?\n\n#depannageinformatique #imprimante #maisonsalfort #creteil #paris12"
     },
     {
       "id": "post-tele",
