@@ -1,0 +1,45 @@
+name: Instagram
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Que faire ?"
+        type: choice
+        options: [verifier, publier]
+        default: verifier
+permissions:
+  contents: write
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+jobs:
+  instagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Vérifier
+        if: inputs.mode == 'verifier'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 publier.py --verifier
+      - name: Publier
+        if: inputs.mode != 'verifier'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 publier.py
+      - name: Noter ce qui est publié
+        if: always() && inputs.mode != 'verifier'
+        run: |
+          if ! git diff --quiet publie.json; then
+            git config user.name "rebip-bot"
+            git config user.email "rebip-bot@users.noreply.github.com"
+            git add publie.json
+            git commit -m "Publication en ligne"
+            git pull --rebase
+            git push
+          fi
