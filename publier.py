@@ -3,7 +3,9 @@
   python publier.py --verifier   contrôle tout, ne publie rien
   python publier.py              publie la prochaine publication arrivée à l'heure
 
-Interface officielle : Instagram API with Instagram Login.
+Interface officielle de Meta. Deux sortes de jeton marchent, le script reconnaît la bonne :
+  EAA...  nouvelle méthode « Unified login »  -> graph.facebook.com
+  IG...   ancienne méthode « Instagram login » -> graph.instagram.com
 Le jeton se lit dans la variable IG_TOKEN. Ne l'écris jamais dans un fichier.
 """
 import json
@@ -19,7 +21,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ICI = Path(__file__).resolve().parent
-API = os.environ.get("IG_API", "https://graph.instagram.com/v26.0")
+VERSION = "v26.0"
 PARIS = ZoneInfo("Europe/Paris")
 RETARD_MAX = timedelta(hours=12)  # au-delà, on ne publie plus : évite une rafale de vieux posts
 PAUSE = float(os.environ.get("IG_PAUSE", "20"))
@@ -30,10 +32,20 @@ class Erreur(Exception):
     pass
 
 
+def ancien_jeton():
+    return os.environ.get("IG_TOKEN", "").startswith("IG")
+
+
+def adresse():
+    if os.environ.get("IG_API"):  # seulement pour les tests
+        return os.environ["IG_API"]
+    return f"https://graph.{'instagram' if ancien_jeton() else 'facebook'}.com/{VERSION}"
+
+
 def appel(methode, chemin, **params):
     """Appelle Instagram. Le jeton part dans un en-tête, jamais dans l'adresse ni dans les journaux."""
     donnees = urllib.parse.urlencode(params)
-    url = f"{API}/{chemin}"
+    url = f"{adresse()}/{chemin}"
     corps = None
     if methode == "GET":
         url += f"?{donnees}" if donnees else ""
@@ -140,19 +152,29 @@ def deja_en_ligne(p, ig):
     return None
 
 
-def moi():
+def mon_compte(cal):
+    """Trouve l'identifiant du compte, et refuse de publier ailleurs que sur celui du calendrier."""
     if not os.environ.get("IG_TOKEN"):
         raise Erreur("Le secret IG_TOKEN est vide ou absent")
-    r = appel("GET", "me", fields="user_id,username,account_type")
-    return r["data"][0] if "data" in r else r
+    if ancien_jeton():
+        rep = appel("GET", "me", fields="user_id,username")
+        rep = rep["data"][0] if "data" in rep else rep
+        comptes = [{"id": rep["user_id"], "username": rep["username"]}]
+    else:
+        comptes = appel("GET", "me/assigned_instagram_accounts", fields="id,username").get("data", [])
+    for c in comptes:
+        if c["username"].lower() == cal["compte"].lower():
+            return c["id"]
+    noms = ", ".join("@" + c["username"] for c in comptes) or "aucun compte"
+    raise Erreur(f"Ce jeton donne accès à {noms}, pas à @{cal['compte']}. Refais le jeton en choisissant le bon compte")
 
 
 def verifier(cal):
     print(f"Calendrier correct : {len(cal['publications'])} publications")
-    compte = moi()
-    print(f"Jeton correct, compte @{compte['username']} ({compte.get('account_type', 'type inconnu')})")
-    if compte.get("account_type") not in (None, "BUSINESS") and any(p["type"] == "story" for p in cal["publications"]):
-        print("ATTENTION : passe le compte en type Entreprise, sinon la story peut être refusée")
+    ig = mon_compte(cal)
+    print(f"Jeton correct, compte @{cal['compte']} trouvé")
+    appel("GET", f"{ig}/content_publishing_limit", fields="quota_usage")
+    print("Droit de publier : correct")
     base = base_images()
     for i in sorted({i for p in cal["publications"] for i in p["images"]}):
         u = f"{base}/{urllib.parse.quote(i)}"
@@ -188,7 +210,7 @@ def main():
         if maintenant - t > RETARD_MAX:
             print(f"Ignoré, trop en retard : {p['id']}, prévu le {t:%d/%m/%Y à %H:%M}. Change son jour pour le reprogrammer")
             continue
-        ig = moi()["user_id"]
+        ig = mon_compte(cal)
         ident = deja_en_ligne(p, ig) or publier(p, ig)
         fait[p["id"]] = {"instagram_id": ident, "le": maintenant.isoformat(timespec="seconds")}
         journal.write_text(json.dumps(fait, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
