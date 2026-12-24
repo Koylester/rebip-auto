@@ -56,7 +56,7 @@ Mets l'image dans `images/`, en JPEG (1080 x 1350, ou 1080 x 1920 pour une story
 ## Bon à savoir
 
 - **Jeton :** avec Unified login, il n'expire normalement pas. Si une erreur parle de jeton, refais l'étape 3.7 et remplace le secret `IG_TOKEN`.
-- **Horaire :** GitHub peut avoir du retard. Au-delà de 12 h, la publication est ignorée au lieu de partir en décalé.
+- **Horaire :** GitHub peut avoir du retard. Au-delà de 36 h, la publication est ignorée au lieu de partir en décalé.
 - **Pause :** remets `date_debut` à `null`.
 - **Stories :** les autocollants (question, lien, sondage) ne sont pas possibles par ce moyen.
 - **Erreur :** le message exact est dans l'onglet Actions.

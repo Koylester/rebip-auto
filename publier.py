@@ -23,7 +23,7 @@ from zoneinfo import ZoneInfo
 ICI = Path(__file__).resolve().parent
 VERSION = "v26.0"
 PARIS = ZoneInfo("Europe/Paris")
-RETARD_MAX = timedelta(hours=12)  # au-delà, on ne publie plus : évite une rafale de vieux posts
+RETARD_MAX = timedelta(hours=36)  # au-delà, on ne publie plus : évite une rafale de vieux posts
 PAUSE = float(os.environ.get("IG_PAUSE", "20"))
 TYPES = {"image", "carrousel", "story"}
 
