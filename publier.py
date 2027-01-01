@@ -150,10 +150,19 @@ def envoyer_video(conteneur, fichier):
 
 
 def preparer_reel(p, ig):
-    options = {"media_type": "REELS", "upload_type": "resumable", "caption": p.get("legende", ""), "share_to_feed": "true"}
+    """Instagram vient chercher la vidéo à son adresse publique. Si ça échoue, on lui envoie le fichier."""
+    base = base_images()
+    options = {"media_type": "REELS", "caption": p.get("legende", ""), "share_to_feed": "true"}
     if p.get("couverture"):
-        options["cover_url"] = f"{base_images()}/{urllib.parse.quote(p['couverture'])}"
-    c = appel("POST", f"{ig}/media", **options)["id"]
+        options["cover_url"] = f"{base}/{urllib.parse.quote(p['couverture'])}"
+    try:
+        adresse_video = f"{base.rsplit('/', 1)[0]}/videos/{urllib.parse.quote(p['video'])}"
+        c = appel("POST", f"{ig}/media", video_url=adresse_video, **options)["id"]
+        attendre(c, 30)
+        return c
+    except Erreur as e:
+        print(f"Par l'adresse publique : {e}. J'essaie en envoyant le fichier")
+    c = appel("POST", f"{ig}/media", upload_type="resumable", **options)["id"]
     envoyer_video(c, ICI / "videos" / p["video"])
     attendre(c, 30)
     return c
